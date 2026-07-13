@@ -49,7 +49,7 @@ body {
 
 /* Pengaturan Sisi Kiri dan Kanan (Desktop) */
 .header-logo-left, .header-logo-right {
-    flex: 0 0 230px; 
+    flex: 0 0 140px; 
     display: flex;
     align-items: center;
 }
@@ -62,7 +62,7 @@ body {
 .logo-img {
     width: 100%;
     height: auto;
-    max-height: 85px; 
+    max-height: 65px; 
     object-fit: contain;
 }
 
@@ -293,14 +293,14 @@ body {
     .header-logo-left {
         grid-column: 1;
         grid-row: 1;
-        width: 55px; 
+        width: 45px; 
         justify-content: flex-start;
     }
 
     .header-logo-right {
         grid-column: 3;
         grid-row: 1;
-        width: 55px; 
+        width: 45px; 
         justify-content: flex-end;
     }
 
@@ -323,7 +323,7 @@ body {
         overflow: hidden;
     }
     
-    /* FIX TELEPON MOBILE: Mengunci posisi tombol booking & nomor telepon agar menyatu rapi */
+    /* FIX POSISI TELEPON MOBILE: Digeser sedikit ke kiri menggunakan margin-right */
     .header-booking {
         grid-column: 1 / span 3;
         grid-row: 2;
@@ -333,14 +333,15 @@ body {
         align-items: center;
         gap: 10px;
         margin-top: 10px;
-        font-size: 0.75rem; /* Mengecilkan sedikit teks agar hemat ruang di HP */
+        margin-right: 15px; /* <--- Menggeser area booking sedikit ke kiri */
+        font-size: 0.75rem; 
     }
 
     .header-booking a {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        white-space: nowrap; /* Mencegah icon telepon dan nomor terpisah baris */
+        white-space: nowrap; 
         padding: 6px 12px;
     }
 
