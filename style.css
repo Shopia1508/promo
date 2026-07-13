@@ -2,7 +2,7 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'poppins', sans-serif;
+    font-family: 'Poppins', sans-serif;
 }
 
 body {
@@ -26,20 +26,62 @@ body {
     flex-direction: column;
 }
 
-/* HEADER */
+/* HEADER BASE */
 .main-header {
     background-color: #5c0606;
     color: white;
-    padding: 15px 30px;
+    padding: 15px 0;
+    border-bottom: 4px solid #b00808;
+    width: 100%;
+}
+
+/* Container Flexbox Utama Header (Desktop) */
+.header-container {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 4px solid #b00808;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 25px;
+    box-sizing: border-box;
+}
+
+/* Pengaturan Sisi Kiri dan Kanan (Desktop) */
+.header-logo-left, .header-logo-right {
+    flex: 0 0 140px; 
+    display: flex;
+    align-items: center;
+}
+
+.header-logo-right {
+    justify-content: flex-end; 
+}
+
+/* Pengaturan Gambar Logo */
+.logo-img {
+    width: 100%;
+    height: auto;
+    max-height: 65px; 
+    object-fit: contain;
+}
+
+/* Pengaturan Sisi Tengah */
+.header-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding: 0 15px;
 }
 
 .main-header h2 {
     font-size: 1.3rem;
     letter-spacing: 0.5px;
+    margin: 0;
+    text-transform: uppercase;
 }
 
 .header-booking {
@@ -80,7 +122,7 @@ body {
 
 .heroSwiper {
     width: 100%;
-    aspect-ratio: 4 / 5; /* Dikunci hanya berlaku optimal di desktop */
+    aspect-ratio: 4 / 5;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
@@ -235,23 +277,65 @@ body {
         box-shadow: none;
     }
 
+    /* FIX MOBILE: Logo Kiri & Kanan sejajar baris dengan Teks Judul */
     .main-header {
-        padding: 12px;
-        flex-direction: column;
-        gap: 8px;
-        text-align: center;
+        padding: 15px 5px;
     }
 
-    .main-header h2 { font-size: 1rem; }
+    .header-container {
+        display: grid;
+        /* Baris 1: Logo Kiri | Judul (Sejajar) | Logo Kanan */
+        /* Baris 2: Tombol Booking (Penuh di bawah) */
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 5px;
+        padding: 0 5px;
+    }
+
+    .header-logo-left {
+        grid-column: 1;
+        grid-row: 1;
+        width: 45px; /* Sesuaikan ukuran logo kiri di HP di sini */
+        justify-content: flex-start;
+    }
+
+    .header-logo-right {
+        grid-column: 3;
+        grid-row: 1;
+        width: 45px; /* Sesuaikan ukuran logo kanan di HP di sini */
+        justify-content: flex-end;
+    }
+
+    .header-center {
+        grid-column: 2;
+        grid-row: 1;
+        width: 100%;
+        padding: 0 4px;
+        display: block; /* Mengembalikan block flow agar h2 dan booking terpisah */
+    }
+
+    .main-header h2 { 
+        font-size: 0.72rem; /* Dikecilkan agar muat persis 1 baris diapit logo */
+        line-height: 1.2;
+        text-align: center;
+        white-space: nowrap; /* Memaksa teks lurus dan tidak patah ke bawah */
+    }
+    
+    .header-booking {
+        grid-column: 1 / span 3;
+        grid-row: 2;
+        width: 100%;
+        justify-content: center;
+        margin-top: 12px; /* Jarak antara baris judul+logo dengan tombol booking */
+    }
 
     .main-content {
         flex-direction: column;
         padding: 15px;
         gap: 20px;
-        align-items: stretch; /* Memaksa elemen melebar penuh ke kanan-kiri di HP */
+        align-items: stretch;
     }
 
-    /* FIX MUTLAK HP: Hapus aspect-ratio desktop agar tinggi container terbentuk dari tinggi gambar aslinya */
     .hero-section {
         width: 100%;
     }
@@ -269,7 +353,7 @@ body {
     .swiper-slide img {
         width: 100% !important;
         height: auto !important;
-        object-fit: cover !important; /* Paksa memenuhi container slider di HP agar tegak lurus */
+        object-fit: cover !important;
     }
 
     .heroSwiper .swiper-button-prev,
@@ -283,7 +367,6 @@ body {
         font-size: 14px !important;
     }
 
-    /* Kembalikan fungsi scroll normal di HP dan grid produk muncul lagi */
     .product-section {
         width: 100%;
         max-height: none !important; 
