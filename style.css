@@ -277,32 +277,30 @@ body {
         box-shadow: none;
     }
 
-    /* FIX MOBILE: Logo Kiri & Kanan sejajar baris dengan Teks Judul */
+    /* FIX MOBILE: Logo Kiri & Kanan mengapit judul secara otomatis & dinamis */
     .main-header {
-        padding: 15px 5px;
+        padding: 12px 5px;
     }
 
     .header-container {
         display: grid;
-        /* Baris 1: Logo Kiri | Judul (Sejajar) | Logo Kanan */
-        /* Baris 2: Tombol Booking (Penuh di bawah) */
-        grid-template-columns: auto 1fr auto;
+        grid-template-columns: auto 1fr auto; 
         align-items: center;
         gap: 5px;
-        padding: 0 5px;
+        padding: 0 8px;
     }
 
     .header-logo-left {
         grid-column: 1;
         grid-row: 1;
-        width: 45px; /* Sesuaikan ukuran logo kiri di HP di sini */
+        width: 45px; 
         justify-content: flex-start;
     }
 
     .header-logo-right {
         grid-column: 3;
         grid-row: 1;
-        width: 45px; /* Sesuaikan ukuran logo kanan di HP di sini */
+        width: 45px; 
         justify-content: flex-end;
     }
 
@@ -310,15 +308,21 @@ body {
         grid-column: 2;
         grid-row: 1;
         width: 100%;
-        padding: 0 4px;
-        display: block; /* Mengembalikan block flow agar h2 dan booking terpisah */
+        padding: 0 2px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 
     .main-header h2 { 
-        font-size: 0.72rem; /* Dikecilkan agar muat persis 1 baris diapit logo */
+        /* OTOMATISASI UKURAN FONT: Menggunakan clamp agar teks fleksibel mengecil sesuai lebar layar HP */
+        font-size: clamp(0.55rem, 2.5vw, 0.85rem); 
         line-height: 1.2;
         text-align: center;
-        white-space: nowrap; /* Memaksa teks lurus dan tidak patah ke bawah */
+        width: 100%;
+        white-space: nowrap; 
+        overflow: hidden;
+        text-overflow: clip; /* Memastikan teks tidak turun melainkan pas di tengah kolom */
     }
     
     .header-booking {
@@ -326,7 +330,7 @@ body {
         grid-row: 2;
         width: 100%;
         justify-content: center;
-        margin-top: 12px; /* Jarak antara baris judul+logo dengan tombol booking */
+        margin-top: 12px; 
     }
 
     .main-content {
