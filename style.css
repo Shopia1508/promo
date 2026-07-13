@@ -293,14 +293,14 @@ body {
     .header-logo-left {
         grid-column: 1;
         grid-row: 1;
-        width: 75px; 
+        width: 55px; 
         justify-content: flex-start;
     }
 
     .header-logo-right {
         grid-column: 3;
         grid-row: 1;
-        width: 75px; 
+        width: 55px; 
         justify-content: flex-end;
     }
 
