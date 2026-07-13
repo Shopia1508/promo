@@ -49,7 +49,7 @@ body {
 
 /* Pengaturan Sisi Kiri dan Kanan (Desktop) */
 .header-logo-left, .header-logo-right {
-    flex: 0 0 140px; 
+    flex: 0 0 230px; 
     display: flex;
     align-items: center;
 }
@@ -62,7 +62,7 @@ body {
 .logo-img {
     width: 100%;
     height: auto;
-    max-height: 65px; 
+    max-height: 85px; 
     object-fit: contain;
 }
 
@@ -293,14 +293,14 @@ body {
     .header-logo-left {
         grid-column: 1;
         grid-row: 1;
-        width: 45px; 
+        width: 75px; 
         justify-content: flex-start;
     }
 
     .header-logo-right {
         grid-column: 3;
         grid-row: 1;
-        width: 45px; 
+        width: 75px; 
         justify-content: flex-end;
     }
 
