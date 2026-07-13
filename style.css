@@ -315,22 +315,33 @@ body {
     }
 
     .main-header h2 { 
-        /* OTOMATISASI UKURAN FONT: Menggunakan clamp agar teks fleksibel mengecil sesuai lebar layar HP */
         font-size: clamp(0.55rem, 2.5vw, 0.85rem); 
         line-height: 1.2;
         text-align: center;
         width: 100%;
         white-space: nowrap; 
         overflow: hidden;
-        text-overflow: clip; /* Memastikan teks tidak turun melainkan pas di tengah kolom */
     }
     
+    /* FIX TELEPON MOBILE: Mengunci posisi tombol booking & nomor telepon agar menyatu rapi */
     .header-booking {
         grid-column: 1 / span 3;
         grid-row: 2;
         width: 100%;
+        display: flex;
         justify-content: center;
-        margin-top: 12px; 
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+        font-size: 0.75rem; /* Mengecilkan sedikit teks agar hemat ruang di HP */
+    }
+
+    .header-booking a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap; /* Mencegah icon telepon dan nomor terpisah baris */
+        padding: 6px 12px;
     }
 
     .main-content {
