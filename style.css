@@ -99,6 +99,9 @@ body {
     padding: 6px 16px;
     border-radius: 25px;
     transition: background 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .header-booking a:hover {
@@ -277,7 +280,7 @@ body {
         box-shadow: none;
     }
 
-    /* FIX MOBILE: Logo Kiri & Kanan mengapit judul secara otomatis & dinamis */
+    /* FIX MOBILE HEADER */
     .main-header {
         padding: 12px 5px;
     }
@@ -315,22 +318,37 @@ body {
     }
 
     .main-header h2 { 
-        /* OTOMATISASI UKURAN FONT: Menggunakan clamp agar teks fleksibel mengecil sesuai lebar layar HP */
         font-size: clamp(0.55rem, 2.5vw, 0.85rem); 
         line-height: 1.2;
         text-align: center;
         width: 100%;
         white-space: nowrap; 
         overflow: hidden;
-        text-overflow: clip; /* Memastikan teks tidak turun melainkan pas di tengah kolom */
+        text-overflow: clip;
     }
     
+    /* FIX TELEPON & TEXT MOBILE (DIGESER SEDIKIT KE KIRI & DIKECILKAN) */
     .header-booking {
         grid-column: 1 / span 3;
         grid-row: 2;
         width: 100%;
+        display: flex;
         justify-content: center;
-        margin-top: 12px; 
+        align-items: center;
+        gap: 8px;              /* Mengecilkan jarak antara teks dan tombol */
+        margin-top: 10px; 
+        margin-right: 20px;     /* Menggeser area booking sedikit ke kiri */
+        font-size: 0.72rem;     /* Mengecilkan font tulisan 'BOOKING SEKARANG!' */
+    }
+
+    .header-booking a {
+        display: inline-flex;   /* Mengunci icon dan nomor agar satu baris horizontal */
+        align-items: center;
+        justify-content: center;
+        gap: 5px;              /* Jarak icon telepon ke angka */
+        white-space: nowrap;    /* Mencegah nomor telepon patah ke bawah */
+        padding: 5px 12px;      /* Mengecilkan ukuran tombol hitam di HP */
+        font-size: 0.72rem;     /* Mengecilkan font nomor telepon agar seimbang */
     }
 
     .main-content {
