@@ -315,34 +315,22 @@ body {
     }
 
     .main-header h2 { 
+        /* OTOMATISASI UKURAN FONT: Menggunakan clamp agar teks fleksibel mengecil sesuai lebar layar HP */
         font-size: clamp(0.55rem, 2.5vw, 0.85rem); 
         line-height: 1.2;
         text-align: center;
         width: 100%;
         white-space: nowrap; 
         overflow: hidden;
+        text-overflow: clip; /* Memastikan teks tidak turun melainkan pas di tengah kolom */
     }
     
-    /* FIX POSISI TELEPON MOBILE: Digeser sedikit ke kiri menggunakan margin-right */
     .header-booking {
         grid-column: 1 / span 3;
         grid-row: 2;
         width: 100%;
-        display: flex;
         justify-content: center;
-        align-items: center;
-        gap: 10px;
-        margin-top: 10px;
-        margin-right: 15px; /* <--- Menggeser area booking sedikit ke kiri */
-        font-size: 0.75rem; 
-    }
-
-    .header-booking a {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        white-space: nowrap; 
-        padding: 6px 12px;
+        margin-top: 12px; 
     }
 
     .main-content {
