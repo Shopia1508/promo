@@ -327,7 +327,7 @@ body {
         text-overflow: clip;
     }
     
-    /* FIX TELEPON & TEXT MOBILE (DIGESER SEDIKIT KE KIRI & DIKECILKAN) */
+    
     .header-booking {
         grid-column: 1 / span 3;
         grid-row: 2;
@@ -335,20 +335,20 @@ body {
         display: flex;
         justify-content: center;
         align-items: center;
-        gap: 8px;              /* Mengecilkan jarak antara teks dan tombol */
+        gap: 8px;              
         margin-top: 10px; 
-        margin-right: 20px;     /* Menggeser area booking sedikit ke kiri */
-        font-size: 0.72rem;     /* Mengecilkan font tulisan 'BOOKING SEKARANG!' */
+        margin-right: 20px;    
+        font-size: 0.72rem;    
     }
 
     .header-booking a {
-        display: inline-flex;   /* Mengunci icon dan nomor agar satu baris horizontal */
+        display: inline-flex;   
         align-items: center;
         justify-content: center;
-        gap: 5px;              /* Jarak icon telepon ke angka */
-        white-space: nowrap;    /* Mencegah nomor telepon patah ke bawah */
-        padding: 5px 12px;      /* Mengecilkan ukuran tombol hitam di HP */
-        font-size: 0.72rem;     /* Mengecilkan font nomor telepon agar seimbang */
+        gap: 5px;              
+        white-space: nowrap;    
+        padding: 5px 12px;    
+        font-size: 0.72rem;     
     }
 
     .main-content {
